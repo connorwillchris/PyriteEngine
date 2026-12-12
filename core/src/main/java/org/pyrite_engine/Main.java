@@ -1,4 +1,4 @@
-package org.pyrite_engine.core;
+package org.pyrite_engine;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.graphics.Texture;

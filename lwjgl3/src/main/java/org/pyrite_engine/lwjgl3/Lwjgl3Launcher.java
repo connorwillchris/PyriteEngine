@@ -1,10 +1,10 @@
-package org.pyrite_engine.core.lwjgl3;
+package org.pyrite_engine.lwjgl3;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.scenes.scene2d.utils.UIUtils;
 import org.lwjgl.glfw.GLFW;
-import org.pyrite_engine.core.Main;
+import org.pyrite_engine.Main;
 
 /** Launches the desktop (LWJGL3) application. */
 public class Lwjgl3Launcher {
