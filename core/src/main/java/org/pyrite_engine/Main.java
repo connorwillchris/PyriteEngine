@@ -27,6 +27,7 @@ public class Main extends ApplicationAdapter {
     private ModelInstance instance;
     private ModelBatch batch;
     private Material material;
+
     //Creates the texture.
     private Texture texture;
 
@@ -38,11 +39,13 @@ public class Main extends ApplicationAdapter {
         camera.near = 0.1f;
         camera.far = 1000f;
         camera.update();
+
         //Creates the input controls.
         controller = new FirstPersonCameraController(camera);
         controller.setVelocity(50);
         Gdx.input.setInputProcessor(controller);
         controller.update();
+
         //Create the materials used to render the cube.
         texture = new Texture(Utils.getInternalPath("libgdx.png"));
         material = new Material("cube",new TextureAttribute(TextureAttribute.createDiffuse(texture)));
@@ -50,12 +53,14 @@ public class Main extends ApplicationAdapter {
         modelBuilder = new ModelBuilder();
         model = modelBuilder.createBox(16,16,16,material,attributes);
         instance = new ModelInstance(model);
+
         //Creates the batch in order to render,
         batch = new ModelBatch();
     }
 
     @Override
     public void resize(int width, int height) {
+
         //Updates the viewport for the camera.
         camera.viewportWidth = width;
         camera.viewportHeight = height;
@@ -69,8 +74,10 @@ public class Main extends ApplicationAdapter {
 
     @Override
     public void render() {
+
         //Calls OpenGL to clear the color and depth buffer.
         gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
+
         //Calls OpenGL to clear the color for background. (rgba)
         gl.glClearColor(0.0f,0.1f,0.2f,1.0f);
 
@@ -83,8 +90,8 @@ public class Main extends ApplicationAdapter {
         }  else if (counter <= 1){
             flyDown = false;
         }
-
         instance.transform.setToTranslation(0,counter,counter);
+        
         //Renders all objects.
         batch.begin(camera);
         batch.render(instance);
@@ -92,6 +99,7 @@ public class Main extends ApplicationAdapter {
         if (flyDown){
             counter -= velocity * Gdx.graphics.getDeltaTime();
         }else counter += velocity * Gdx.graphics.getDeltaTime();
+        
         if (Gdx.graphics.isFullscreen() && Gdx.input.isKeyJustPressed(Input.Keys.F11)){
             Gdx.graphics.setWindowedMode(1080,720);
         } else if (Gdx.input.isKeyJustPressed(Input.Keys.F11)){
