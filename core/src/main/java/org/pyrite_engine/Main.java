@@ -35,7 +35,7 @@ public class Main extends ApplicationAdapter {
     public void create() {
         // Creates the camera for the 3d world
         camera = new PerspectiveCamera(70, Gdx.graphics.getWidth(),Gdx.graphics.getHeight());
-        camera.position.set(0,0,0);
+        camera.position.set(0, 0, 0);
         camera.near = 0.1f;
         camera.far = 1000f;
         camera.update();
@@ -51,7 +51,7 @@ public class Main extends ApplicationAdapter {
         material = new Material("cube", new TextureAttribute(TextureAttribute.createDiffuse(texture)));
         long attributes = VertexAttributes.Usage.Position | VertexAttributes.Usage.TextureCoordinates;
         modelBuilder = new ModelBuilder();
-        model = modelBuilder.createBox(16, 16, 16, material,attributes);
+        model = modelBuilder.createBox(16, 16, 16, material, attributes);
         instance = new ModelInstance(model);
 
         // Creates the batch in order to render,
@@ -68,41 +68,25 @@ public class Main extends ApplicationAdapter {
         controller.update();
     }
 
-    private final float velocity = 6.0f;
-    //private float counter = 0.0f;
-    private boolean flyDown = false;
-
     @Override
     public void render() {
         // Calls OpenGL to clear the color and depth buffer.
         gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
 
         // Calls OpenGL to clear the color for background. (rgba)
-        gl.glClearColor(0.0f,0.1f,0.2f,1.0f);
+        gl.glClearColor(0.0f, 0.1f, 0.2f, 1.0f);
 
         // Updates the inputs and camera.
         controller.update();
         camera.update();
 
-        /*if (counter >= 20) {
-            flyDown = true;
-        }  else if (counter <= 1) {
-            flyDown = false;
-        }*/
-        
-        //instance.transform.setToTranslation(0,counter,counter);
-        
         // Renders all objects.
         batch.begin(camera);
         batch.render(instance);
         batch.end();
 
-        /*if (flyDown){
-            counter -= velocity * Gdx.graphics.getDeltaTime();
-        }else counter += velocity * Gdx.graphics.getDeltaTime();*/
-
         if (Gdx.graphics.isFullscreen() && Gdx.input.isKeyJustPressed(Input.Keys.F11)) {
-            Gdx.graphics.setWindowedMode(1080,720);
+            Gdx.graphics.setWindowedMode(1080, 720);
         } else if (Gdx.input.isKeyJustPressed(Input.Keys.F11)) {
             Gdx.graphics.setFullscreenMode(Gdx.graphics.getDisplayMode());
         }
